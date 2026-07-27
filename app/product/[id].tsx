@@ -5,9 +5,12 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { getProduct, Product } from '../../services/productService';
 import { useCartStore } from '../../store/cartStore';
-import { Colors, Spacing, Radius } from '../../constants/theme';
+import { Spacing, Radius } from '../../constants/theme';
+import { useColors } from '../../hooks/useColors';
 
 export default function ProductDetailScreen() {
+const Colors = useColors();
+const s = createStyles(Colors);
   const { id } = useLocalSearchParams<{ id: string }>();
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
@@ -67,7 +70,7 @@ export default function ProductDetailScreen() {
     </View>
   );
 }
-const s = StyleSheet.create({
+const createStyles = (Colors: any) => StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background },
   centered: { flex: 1, backgroundColor: Colors.background, justifyContent: 'center', alignItems: 'center' },
   errorText: { color: Colors.textSecondary, fontSize: 16 },

@@ -5,9 +5,12 @@ import { useStripe } from '@stripe/stripe-react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useCartStore } from '../../store/cartStore';
 import { createPaymentIntent, confirmPaymentBackend } from '../../services/paymentService';
-import { Colors, Spacing, Radius } from '../../constants/theme';
+import { Spacing, Radius } from '../../constants/theme';
+import { useColors } from '../../hooks/useColors';
 
 export default function CheckoutScreen() {
+  const Colors = useColors();
+const s = createStyles(Colors);
   const { confirmPayment } = useStripe();
   const { items, total, clearCart } = useCartStore();
   const [clientSecret, setClientSecret] = useState<string | null>(null);
@@ -72,7 +75,7 @@ export default function CheckoutScreen() {
     </View>
   );
 }
-const s = StyleSheet.create({
+const createStyles = (Colors: any) => StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background, padding: Spacing.lg, paddingTop: 60 },
   centered: { flex: 1, backgroundColor: Colors.background, justifyContent: 'center', alignItems: 'center', gap: 12 },
   loadingText: { color: Colors.textSecondary },

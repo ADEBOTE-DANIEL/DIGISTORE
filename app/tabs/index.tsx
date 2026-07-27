@@ -5,9 +5,12 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Image } from 'expo-image';
 import { useAuthStore } from '../../store/authStore';
 import { getFeatured, getCategories, getProducts, Product, Category } from '../../services/productService';
-import { Colors, Spacing, Radius } from '../../constants/theme';
+import { Spacing, Radius } from '../../constants/theme';
+import { useColors } from '../../hooks/useColors';
 
 export default function HomeScreen() {
+ const Colors = useColors();
+const s = createStyles(Colors);
   const user = useAuthStore((s) => s.user);
   const [featured, setFeatured] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -70,7 +73,7 @@ export default function HomeScreen() {
   );
 }
 
-const s = StyleSheet.create({
+const createStyles = (Colors: any) => StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background },
   centered: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: Colors.background },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: Spacing.lg, paddingTop: 60 },

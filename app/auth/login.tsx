@@ -5,20 +5,27 @@ import { LinearGradient } from 'expo-linear-gradient';
 import * as WebBrowser from 'expo-web-browser';
 import * as Google from 'expo-auth-session/providers/google';
 import { useAuthStore } from '../../store/authStore';
-import { Colors, Spacing, Radius } from '../../constants/theme';
+import { Spacing, Radius } from '../../constants/theme';
+import { useColors } from '../../hooks/useColors';
 import { GOOGLE_WEB_CLIENT_ID } from '../../constants/config';
 
 WebBrowser.maybeCompleteAuthSession();
 
 export default function LoginScreen() {
+const Colors = useColors();
+const styles = createStyles(Colors);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const { login, googleLogin, isLoading, error } = useAuthStore();
-  const [, , promptAsync] = Google.useAuthRequest({ webClientId: GOOGLE_WEB_CLIENT_ID });
-
-  const handleLogin = async () => {
+ const [, , promptAsync] = Google.useAuthRequest({
+  webClientId: GOOGLE_WEB_CLIENT_ID,
+  androidClientId: '301132111523-6ahqu8tl29mbg26prdjcgd28ep159j4s.apps.googleusercontent.com',
+  redirectUri: 'https://auth.expo.io/@adebote-daniel/digistore',
+});
+const handleLogin = async () => {
     if (!email || !password) return Alert.alert('Error', 'Please fill in all fields');
-    try { await login({ email, password }); router.replace('/tabs'); } catch {}
+    try { await login({ email, password }); router.replace('/tabs'); } 
+    catch (e: any) { Alert.alert('Error', JSON.stringify(e?.response?.data || e?.message || 'Unknown error')); }
   };
 
   const handleGoogle = async () => {
@@ -66,7 +73,7 @@ export default function LoginScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (Colors: any) => StyleSheet.create({
   container: { flex: 1 }, scroll: { padding: Spacing.lg, paddingTop: 80 },
   logoContainer: { alignItems: 'center', marginBottom: Spacing.xxl },
   logoBadge: { width: 72, height: 72, borderRadius: Radius.xl, justifyContent: 'center', alignItems: 'center', marginBottom: Spacing.sm },

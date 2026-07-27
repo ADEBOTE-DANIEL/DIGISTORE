@@ -2,11 +2,20 @@ import { useEffect, useState } from 'react';
 import { View, Text, FlatList, StyleSheet, TouchableOpacity, ActivityIndicator, Alert, Linking } from 'react-native';
 import { Image } from 'expo-image';
 import { getMyOrders, getDownloadUrl, Order } from '../../services/orderService';
-import { Colors, Spacing, Radius } from '../../constants/theme';
+import { Spacing, Radius } from '../../constants/theme';
+import { useColors } from '../../hooks/useColors';
 
-const STATUS_COLORS: Record<string, string> = { paid: Colors.success, pending: Colors.warning, failed: Colors.error, refunded: Colors.textMuted };
+
 
 export default function OrdersScreen() {
+  const Colors = useColors();
+const s = createStyles(Colors);
+const STATUS_COLORS: Record<string, string> = { 
+  paid: Colors.success, 
+  pending: Colors.warning, 
+  failed: Colors.error, 
+  refunded: Colors.textMuted 
+};
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   useEffect(() => { getMyOrders().then(setOrders).finally(() => setLoading(false)); }, []);
@@ -48,7 +57,7 @@ export default function OrdersScreen() {
     </View>
   );
 }
-const s = StyleSheet.create({
+const createStyles = (Colors: any) => StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background },
   centered: { flex: 1, backgroundColor: Colors.background, justifyContent: 'center', alignItems: 'center' },
   title: { fontSize: 26, fontWeight: '800', color: Colors.textPrimary, padding: Spacing.lg, paddingTop: 60 },

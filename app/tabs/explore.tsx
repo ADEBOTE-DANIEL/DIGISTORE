@@ -4,9 +4,12 @@ import { router } from 'expo-router';
 import { Image } from 'expo-image';
 import { searchProducts, Product } from '../../services/productService';
 import { aiSearch } from '../../services/aiService';
-import { Colors, Spacing, Radius } from '../../constants/theme';
+import { Spacing, Radius } from '../../constants/theme';
+import { useColors } from '../../hooks/useColors';
 
 export default function ExploreScreen() {
+  const Colors = useColors();
+  const s = createStyles(Colors);
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<Product[]>([]);
   const [loading, setLoading] = useState(false);
@@ -45,7 +48,7 @@ export default function ExploreScreen() {
     </View>
   );
 }
-const s = StyleSheet.create({
+const createStyles = (Colors: any) => StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background, padding: Spacing.lg, paddingTop: 60 },
   title: { fontSize: 26, fontWeight: '800', color: Colors.textPrimary, marginBottom: Spacing.md },
   toggle: { flexDirection: 'row', backgroundColor: Colors.surface, borderRadius: Radius.full, padding: 4, marginBottom: Spacing.md, borderWidth: 1, borderColor: Colors.border },

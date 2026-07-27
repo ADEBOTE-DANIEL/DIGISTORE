@@ -3,9 +3,12 @@ import { router } from 'expo-router';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useCartStore } from '../../store/cartStore';
-import { Colors, Spacing, Radius } from '../../constants/theme';
+import { Spacing, Radius } from '../../constants/theme';
+import { useColors } from '../../hooks/useColors';
 
 export default function CartScreen() {
+  const Colors = useColors();
+const s = createStyles(Colors);
   const { items, removeItem, total, clearCart } = useCartStore();
   if (items.length === 0) return (
     <View style={s.empty}>
@@ -35,7 +38,7 @@ export default function CartScreen() {
     </View>
   );
 }
-const s = StyleSheet.create({
+const createStyles = (Colors: any) => StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background },
   empty: { flex: 1, backgroundColor: Colors.background, justifyContent: 'center', alignItems: 'center', padding: Spacing.lg },
   emptyTitle: { fontSize: 22, fontWeight: '800', color: Colors.textPrimary, marginTop: Spacing.md },

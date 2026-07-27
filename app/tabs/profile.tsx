@@ -1,17 +1,22 @@
-import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Alert, ScrollView } from 'react-native';
 import { router } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useAuthStore } from '../../store/authStore';
-import { Colors, Spacing, Radius } from '../../constants/theme';
+import { Spacing, Radius } from '../../constants/theme';
+import { useColors } from '../../hooks/useColors';
+import { useThemeStore } from '../../store/themeStore';
 
 export default function ProfileScreen() {
+ const Colors = useColors();
+const s = createStyles(Colors);
+const { isDark, toggle } = useThemeStore();
   const { user, logout } = useAuthStore();
   const handleLogout = () => Alert.alert('Logout', 'Are you sure?', [
     { text: 'Cancel', style: 'cancel' },
     { text: 'Logout', style: 'destructive', onPress: async () => { await logout(); router.replace('/auth/login'); } },
   ]);
   return (
-    <View style={s.container}>
+   <ScrollView style={s.container} contentContainerStyle={{ flexGrow: 1 }}>
       <LinearGradient colors={[Colors.surface, Colors.background]} style={s.header}>
         <LinearGradient colors={[Colors.primary, Colors.accent]} style={s.avatar}>
           <Text style={s.avatarText}>{user?.first_name?.[0]}{user?.last_name?.[0]}</Text>
@@ -24,6 +29,7 @@ export default function ProfileScreen() {
         {[
           { icon: '📦', label: 'My Orders', onPress: () => router.push('/tabs/orders') },
           { icon: '💬', label: 'AI Assistant', onPress: () => router.push('/ai/chat') },
+          { icon: isDark ? '☀️' : '🌙', label: isDark ? 'Light Mode' : 'Dark Mode', onPress: toggle },
           { icon: '🔔', label: 'Notifications', onPress: () => {} },
           { icon: '🔒', label: 'Privacy & Security', onPress: () => {} },
           { icon: '❓', label: 'Help & Support', onPress: () => {} },
@@ -36,10 +42,10 @@ export default function ProfileScreen() {
       <TouchableOpacity style={s.logoutBtn} onPress={handleLogout}>
         <Text style={s.logoutText}>Sign Out</Text>
       </TouchableOpacity>
-    </View>
+</ScrollView>
   );
 }
-const s = StyleSheet.create({
+const createStyles = (Colors: any) => StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background },
   header: { alignItems: 'center', padding: Spacing.xl, paddingTop: 80 },
   avatar: { width: 88, height: 88, borderRadius: 44, justifyContent: 'center', alignItems: 'center', marginBottom: Spacing.md },

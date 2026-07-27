@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "999851452811",
+    "project_id": "digistore-16ca0",
+    "storage_bucket": "digistore-16ca0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:999851452811:android:b4985ba9aab8bd5b4a278e",
+        "android_client_info": {
+          "package_name": "com.digistore.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDdK7iW8UhuUgVWxfzPlDF1gB1AAhDkd5Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

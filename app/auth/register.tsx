@@ -3,9 +3,12 @@ import { View, Text, TextInput, TouchableOpacity, StyleSheet, KeyboardAvoidingVi
 import { Link, router } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useAuthStore } from '../../store/authStore';
-import { Colors, Spacing, Radius } from '../../constants/theme';
+import { Spacing, Radius } from '../../constants/theme';
+import { useColors } from '../../hooks/useColors';
 
 export default function RegisterScreen() {
+ const Colors = useColors();
+const styles = createStyles(Colors);
   const [form, setForm] = useState({ first_name: '', last_name: '', email: '', password: '' });
   const { register, isLoading, error } = useAuthStore();
   const handleRegister = async () => { try { await register(form); router.replace('/tabs'); } catch {} };
@@ -42,7 +45,7 @@ export default function RegisterScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const createStyles = (Colors: any) => StyleSheet.create({
   scroll: { padding: Spacing.lg, paddingTop: 80 },
   title: { fontSize: 32, fontWeight: '800', color: Colors.textPrimary, marginBottom: 4 },
   subtitle: { fontSize: 16, color: Colors.textSecondary, marginBottom: Spacing.xl },
