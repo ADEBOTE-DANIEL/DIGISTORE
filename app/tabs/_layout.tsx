@@ -47,6 +47,9 @@ export default function TabsLayout() {
       <Tabs.Screen name="cart" options={{ tabBarIcon: ({ focused }) => <CartIcon focused={focused} /> }} />
       <Tabs.Screen name="orders" options={{ tabBarIcon: ({ focused }) => <TabIcon emoji="📦" label="Orders" focused={focused} /> }} />
       <Tabs.Screen name="profile" options={{ tabBarIcon: ({ focused }) => <TabIcon emoji="👤" label="Profile" focused={focused} /> }} />
+      <Tabs.Screen name="notifications" options={{ href: null }} />
+      <Tabs.Screen name="privacy" options={{ href: null }} />
+      <Tabs.Screen name="help" options={{ href: null }} />
     </Tabs>
   );
 }

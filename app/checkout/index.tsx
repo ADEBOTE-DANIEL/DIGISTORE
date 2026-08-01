@@ -1,32 +1,42 @@
 import { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Alert, ActivityIndicator } from 'react-native';
 import { router } from 'expo-router';
-import { useStripe } from '@stripe/stripe-react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useCartStore } from '../../store/cartStore';
 import { createPaymentIntent, confirmPaymentBackend } from '../../services/paymentService';
 import { Spacing, Radius } from '../../constants/theme';
 import { useColors } from '../../hooks/useColors';
+import { useStripe } from '@stripe/stripe-react-native';
 
 export default function CheckoutScreen() {
   const Colors = useColors();
 const s = createStyles(Colors);
-  const { confirmPayment } = useStripe();
+  const { initPaymentSheet, presentPaymentSheet } = useStripe();
   const { items, total, clearCart } = useCartStore();
   const [clientSecret, setClientSecret] = useState<string | null>(null);
   const [paymentIntentId, setPaymentIntentId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [paying, setPaying] = useState(false);
 
-  useEffect(() => {
+ useEffect(() => {
     (async () => {
       try {
         const orderItems = items.map((i) => ({ product_id: i.product.id, quantity: i.quantity }));
         const data = await createPaymentIntent(orderItems);
         setClientSecret(data.client_secret);
         setPaymentIntentId(data.payment_intent_id);
-      } catch { Alert.alert('Error', 'Could not initialize payment.'); router.back(); }
-      finally { setLoading(false); }
+
+        await initPaymentSheet({
+          merchantDisplayName: 'DigiStore',
+          paymentIntentClientSecret: data.client_secret,
+          defaultBillingDetails: { name: '' },
+        });
+      } catch {
+        Alert.alert('Error', 'Could not initialize payment.');
+        router.back();
+      } finally {
+        setLoading(false);
+      }
     })();
   }, []);
 
@@ -34,17 +44,21 @@ const s = createStyles(Colors);
     if (!clientSecret || !paymentIntentId) return;
     setPaying(true);
     try {
-      const { error, paymentIntent } = await confirmPayment(clientSecret, { paymentMethodType: 'Card' });
-      if (error) { Alert.alert('Payment Failed', error.message); return; }
-      if (paymentIntent?.status === 'Succeeded') {
-        await confirmPaymentBackend({ payment_intent_id: paymentIntentId, order_id: 0 });
-        clearCart();
-        Alert.alert('🎉 Success!', 'Your products are ready to download.', [
-          { text: 'View Orders', onPress: () => router.replace('/tabs/orders') },
-        ]);
+      const { error } = await presentPaymentSheet();
+      if (error) {
+        Alert.alert('Payment Failed', error.message);
+        return;
       }
-    } catch { Alert.alert('Error', 'Payment processing failed.'); }
-    finally { setPaying(false); }
+      await confirmPaymentBackend({ payment_intent_id: paymentIntentId, order_id: 0 });
+      clearCart();
+      Alert.alert('🎉 Success!', 'Your products are ready to download.', [
+        { text: 'View Orders', onPress: () => router.replace('/tabs/orders') },
+      ]);
+    } catch (e: any) {
+      Alert.alert('Error', e?.message || 'Payment processing failed.');
+    } finally {
+      setPaying(false);
+    }
   };
 
   if (loading) return <View style={s.centered}><ActivityIndicator size="large" color={Colors.primary} /><Text style={s.loadingText}>Preparing checkout...</Text></View>;

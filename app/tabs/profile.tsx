@@ -30,9 +30,9 @@ const { isDark, toggle } = useThemeStore();
           { icon: '📦', label: 'My Orders', onPress: () => router.push('/tabs/orders') },
           { icon: '💬', label: 'AI Assistant', onPress: () => router.push('/ai/chat') },
           { icon: isDark ? '☀️' : '🌙', label: isDark ? 'Light Mode' : 'Dark Mode', onPress: toggle },
-          { icon: '🔔', label: 'Notifications', onPress: () => {} },
-          { icon: '🔒', label: 'Privacy & Security', onPress: () => {} },
-          { icon: '❓', label: 'Help & Support', onPress: () => {} },
+          { icon: '🔔', label: 'Notifications', onPress: () => Alert.alert('Coming Soon', 'Push notifications will be available in the next update.') },
+          { icon: '🔒', label: 'Privacy & Security', onPress: () => router.push('/tabs/privacy') },
+          { icon: '❓', label: 'Help & Support', onPress: () => router.push('/tabs/help') },
         ].map((item) => (
           <TouchableOpacity key={item.label} style={s.menuItem} onPress={item.onPress}>
             <Text style={s.menuIcon}>{item.icon}</Text><Text style={s.menuLabel}>{item.label}</Text><Text style={s.arrow}>›</Text>

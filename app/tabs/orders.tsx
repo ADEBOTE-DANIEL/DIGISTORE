@@ -18,7 +18,12 @@ const STATUS_COLORS: Record<string, string> = {
 };
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
-  useEffect(() => { getMyOrders().then(setOrders).finally(() => setLoading(false)); }, []);
+  useEffect(() => { 
+  getMyOrders()
+    .then((data) => { console.log('Orders:', JSON.stringify(data)); setOrders(data); })
+    .catch((e) => console.log('Orders error:', e?.message))
+    .finally(() => setLoading(false)); 
+}, []);
 
   const handleDownload = async (id: number) => {
     try { const { url } = await getDownloadUrl(id); await Linking.openURL(url); }
