@@ -1,5 +1,5 @@
 // Change API_BASE_URL to your local machine IP (ipconfig / ifconfig)
-export const API_BASE_URL = 'https://matron-delicious-chili.ngrok-free.dev/api';
+export const API_BASE_URL = 'https://digistore-backend-iypt.onrender.com/api';
 export const STRIPE_PUBLISHABLE_KEY = 'pk_test_51TsqH2FGK8rlWk2N21rnQTmm3tgnufQyM1fEnbjsuJc8yIO4aQ64kovbD8NwiYii94FrNdjf8hD6dAiDkbqlVJTl00TrA8OJV5';
 export const GOOGLE_WEB_CLIENT_ID = '301132111523-1ep7u625f3s8alco51u37ie65fpvqu5c.apps.googleusercontent.com';
 

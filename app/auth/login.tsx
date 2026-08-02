@@ -17,10 +17,9 @@ const styles = createStyles(Colors);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const { login, googleLogin, isLoading, error } = useAuthStore();
- const [, , promptAsync] = Google.useAuthRequest({
+const [, , promptAsync] = Google.useAuthRequest({
   webClientId: GOOGLE_WEB_CLIENT_ID,
   androidClientId: '301132111523-6ahqu8tl29mbg26prdjcgd28ep159j4s.apps.googleusercontent.com',
-  redirectUri: 'https://auth.expo.io/@adebote-daniel/digistore',
 });
 const handleLogin = async () => {
     if (!email || !password) return Alert.alert('Error', 'Please fill in all fields');

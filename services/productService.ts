@@ -3,9 +3,10 @@ import { ENDPOINTS } from '../constants/config';
 
 const fixMediaUrl = (url: string) => {
   if (!url) return url;
-  return url.replace('http://127.0.0.1:8000', 'https://matron-delicious-chili.ngrok-free.dev');
+  url = url.replace('http://127.0.0.1:8000', 'https://digistore-backend-iypt.onrender.com');
+  url = url.replace('https://matron-delicious-chili.ngrok-free.dev', 'https://digistore-backend-iypt.onrender.com');
+  return url;
 };
-
 export interface Category { id: number; name: string; icon: string; slug: string; }
 export interface Product {
   id: number; title: string; description: string; price: string; category: Category;
