@@ -2,14 +2,12 @@ import { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, KeyboardAvoidingView, Platform, Alert, ScrollView } from 'react-native';
 import { Link, router } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
-import * as WebBrowser from 'expo-web-browser';
-import * as Google from 'expo-auth-session/providers/google';
 import { useAuthStore } from '../../store/authStore';
 import { Spacing, Radius } from '../../constants/theme';
 import { useColors } from '../../hooks/useColors';
 import { GOOGLE_WEB_CLIENT_ID } from '../../constants/config';
 
-WebBrowser.maybeCompleteAuthSession();
+
 
 export default function LoginScreen() {
 const Colors = useColors();
@@ -17,25 +15,12 @@ const styles = createStyles(Colors);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const { login, googleLogin, isLoading, error } = useAuthStore();
-const [, , promptAsync] = Google.useAuthRequest({
-  webClientId: GOOGLE_WEB_CLIENT_ID,
-  androidClientId: '301132111523-6ahqu8tl29mbg26prdjcgd28ep159j4s.apps.googleusercontent.com',
-});
 const handleLogin = async () => {
     if (!email || !password) return Alert.alert('Error', 'Please fill in all fields');
     try { await login({ email, password }); router.replace('/tabs'); } 
     catch (e: any) { Alert.alert('Error', JSON.stringify(e?.response?.data || e?.message || 'Unknown error')); }
   };
 
-  const handleGoogle = async () => {
-    try {
-      const result = await promptAsync();
-      if (result.type === 'success') {
-        await googleLogin(result.authentication!.idToken!);
-        router.replace('/tabs');
-      }
-    } catch { Alert.alert('Error', 'Google login failed'); }
-  };
 
   return (
     <LinearGradient colors={[Colors.background, '#0F0F1E']} style={styles.container}>
@@ -57,10 +42,6 @@ const handleLogin = async () => {
             <LinearGradient colors={[Colors.primary, Colors.accent]} style={styles.btnGradient}>
               <Text style={styles.btnText}>{isLoading ? 'Signing in...' : 'Sign In'}</Text>
             </LinearGradient>
-          </TouchableOpacity>
-          <View style={styles.divider}><View style={styles.dividerLine}/><Text style={styles.dividerText}>or</Text><View style={styles.dividerLine}/></View>
-          <TouchableOpacity style={styles.googleBtn} onPress={handleGoogle}>
-            <Text style={styles.googleBtnText}>🔵  Continue with Google</Text>
           </TouchableOpacity>
           <View style={styles.footer}>
             <Text style={styles.footerText}>Don't have an account? </Text>
